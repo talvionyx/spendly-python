@@ -64,3 +64,16 @@ export async function updateTransaction(id: string, input: TransactionInput): Pr
 export async function removeTransaction(id: string): Promise<void> {
   await request<void>(`/api/transactions/${id}`, { method: "DELETE" });
 }
+
+export async function fetchBudgets(month: string): Promise<import("./types").Budget[]> {
+  return (await request<{data: import("./types").Budget[]}>(`/api/budgets?month=${encodeURIComponent(month)}`)).data;
+}
+export async function saveBudget(month: string, category: string, amount: string) {
+  await request(`/api/budgets/${encodeURIComponent(month)}/${encodeURIComponent(category)}`, {method: "PUT", body: JSON.stringify({amount})});
+}
+export async function deleteBudget(month: string, category: string) {
+  await request(`/api/budgets/${encodeURIComponent(month)}/${encodeURIComponent(category)}`, {method: "DELETE"});
+}
+export function fetchReport(start: string, end: string) {
+  return request<import("./types").Report>(`/api/reports?${new URLSearchParams({start,end})}`);
+}

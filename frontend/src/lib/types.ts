@@ -44,3 +44,15 @@ export const EXPENSE_CATEGORIES = [
 ] as const;
 
 export const ALL_CATEGORIES = [...INCOME_CATEGORIES, ...EXPENSE_CATEGORIES] as const;
+
+export interface Budget {
+  month: string;
+  category: string;
+  amount: string;
+  spent: string;
+  remaining: string;
+}
+export interface Report extends DashboardSummary {
+  categories: { category: string; amount: string }[];
+  trend: { date: string; income: string; expenses: string }[];
+}

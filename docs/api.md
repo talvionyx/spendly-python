@@ -72,3 +72,14 @@ Successful create returns HTTP 201; get and update return HTTP 200. The response
 ```
 
 Validation errors return HTTP 400 and may include a `details` array. Missing records return 404. Delete returns HTTP 204 with an empty body. Health returns HTTP 200 with `{ "status": "ok" }` when the database can be queried, or HTTP 503 when it cannot.
+
+## V2 additional endpoints
+
+| Method | Route | Purpose |
+|---|---|---|
+| GET | `/api/budgets?month=YYYY-MM` | List category budgets, actual expenses and remaining amount |
+| PUT | `/api/budgets/{month}/{category}` | Create or update a category limit (`{"amount":"300.00"}`) |
+| DELETE | `/api/budgets/{month}/{category}` | Delete a limit without deleting transactions |
+| GET | `/api/reports?start=YYYY-MM-DD&end=YYYY-MM-DD` | Decimal totals, expense categories and daily income/expenses (inclusive, max 367 days) |
+
+Only the predefined expense categories are valid for budgets. One budget per category per calendar month. All amounts are serialized as strings; reports use transaction date, not creation date. Settings are stored locally in the browser. Existing transaction routes and response contracts are unchanged.

@@ -7,6 +7,7 @@ from fastapi.responses import JSONResponse
 from sqlalchemy.exc import SQLAlchemyError
 
 from app.api.routes.health import router as health_router
+from app.api.routes.insights import router as insights_router
 from app.api.routes.transactions import router as transactions_router
 from app.core.config import settings
 
@@ -15,8 +16,8 @@ logger = logging.getLogger("spendly.api")
 
 app = FastAPI(
     title="Spendly API",
-    description="REST API for the Spendly lightweight personal finance MVP.",
-    version="1.0.0",
+    description="REST API for Spendly transactions, budgets and financial reports.",
+    version="2.0.0",
 )
 
 app.add_middleware(
@@ -80,3 +81,4 @@ async def unexpected_exception_handler(request: Request, exc: Exception):
 
 app.include_router(health_router)
 app.include_router(transactions_router)
+app.include_router(insights_router)
